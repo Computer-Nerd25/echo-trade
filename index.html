@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Echo-Trade | Paper Trading Simulator</title>
+  </head>
+  <body style="margin:0;background:#09090b;color:#fafafa;height:100%;overflow:hidden">
+    <div id="root"></div>
+    <script>
+      window.addEventListener('error', function(e) {
+        var root = document.getElementById('root');
+        if (root && root.children.length === 0) {
+          root.innerHTML = '<div style="padding:2rem;color:#fafafa;font-family:system-ui"><h2 style="color:#ef4444">Load Error</h2><pre style="background:#27272a;padding:1rem;border-radius:8px;overflow:auto;white-space:pre-wrap">' + (e.message || 'Unknown error') + '</pre><button onclick="location.reload()" style="margin-top:1rem;padding:0.5rem 1rem;background:#10b981;color:white;border:none;border-radius:6px;cursor:pointer">Reload</button></div>';
+        }
+      });
+      window.addEventListener('unhandledrejection', function(e) {
+        var root = document.getElementById('root');
+        if (root && root.children.length === 0) {
+          root.innerHTML = '<div style="padding:2rem;color:#fafafa;font-family:system-ui"><h2 style="color:#ef4444">Load Error</h2><pre style="background:#27272a;padding:1rem;border-radius:8px;overflow:auto;white-space:pre-wrap">' + (e.reason?.message || String(e.reason) || 'Module load failed') + '</pre><button onclick="location.reload()" style="margin-top:1rem;padding:0.5rem 1rem;background:#10b981;color:white;border:none;border-radius:6px;cursor:pointer">Reload</button></div>';
+        }
+      });
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

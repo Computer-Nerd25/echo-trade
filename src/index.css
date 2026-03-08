@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #09090b;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sidebar-w: min(256px, 22vw);
+  --right-panel-w: min(320px, 28vw);
+  --left-panel-w: min(256px, 20vw);
+  --text-base: clamp(0.875rem, 1.5vw, 1rem);
+  --text-lg: clamp(1rem, 2vw, 1.25rem);
+  --text-xl: clamp(1.125rem, 2.5vw, 1.5rem);
+  --text-2xl: clamp(1.25rem, 3vw, 1.75rem);
+  --text-4xl: clamp(1.75rem, 5vw, 2.5rem);
+  --space-sm: clamp(0.5rem, 1vw, 0.75rem);
+  --space-md: clamp(0.75rem, 2vw, 1rem);
+  --space-lg: clamp(1rem, 3vw, 1.5rem);
+}
+
+html {
+  font-size: clamp(14px, 1.2vw, 16px);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  max-height: 100vh;
+  max-width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: #fafafa;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+  max-height: 100vh;
+  max-width: 100vw;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Fluid responsive utilities */
+@media (max-width: 1024px) {
+  html { font-size: 14px; }
+}
+@media (max-width: 640px) {
+  html { font-size: 13px; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(63 63 70 / 0.25) 25%,
+    rgb(82 82 91 / 0.45) 50%,
+    rgb(63 63 70 / 0.25) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes price-flash-green {
+  0%, 100% { color: rgb(226 232 240); }
+  50% { color: rgb(16 185 129); }
+}
+
+@keyframes price-flash-red {
+  0%, 100% { color: rgb(226 232 240); }
+  50% { color: rgb(244 63 94); }
+}
+
+.animate-flash-green {
+  animation: price-flash-green 0.6s ease-out;
+}
+
+.animate-flash-red {
+  animation: price-flash-red 0.6s ease-out;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.font-mono-price {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
